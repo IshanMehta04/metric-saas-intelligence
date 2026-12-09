@@ -1,0 +1,12 @@
+export const $=id=>document.getElementById(id);
+export function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+export function num(n,d=1){return Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d}):'—'}
+export const percent=n=>Number.isFinite(n)?num(n*100,1)+'%':'—';
+export const money=n=>Number.isFinite(n)?n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}):'—';
+export function cards(items){$('metrics').replaceChildren(...items.map(([label,value])=>{const a=el('article',undefined,'metric');a.append(el('small',label),el('strong',value));return a}))}
+export function table(target,headers,rows){const t=el('table'),head=el('thead'),hr=el('tr');headers.forEach(h=>hr.append(el('th',h)));head.append(hr);t.append(head);const b=el('tbody');rows.forEach(row=>{const tr=el('tr');row.forEach(v=>{const td=el('td');if(v instanceof Node)td.append(v);else td.textContent=v??'—';tr.append(td)});b.append(tr)});t.append(b);$(target).replaceChildren(t)}
+export function bar(target,items,formatter=(x)=>num(x,0)){const parent=$(target),max=Math.max(1,...items.map(x=>Math.abs(x[1])));parent.replaceChildren();items.forEach(([label,value])=>{const row=el('div',undefined,'barrow'),track=el('div',undefined,'bartrack'),fill=el('div',undefined,'barfill');fill.style.width=Math.min(100,Math.abs(value)/max*100)+'%';if(value<0)fill.style.background='#b23b3b';track.append(fill);row.append(el('span',label),track,el('strong',formatter(value)));parent.append(row)})}
+export function csv(name,headers,rows){const escape=v=>'"'+String(v??'').replaceAll('"','""')+'"';const url=URL.createObjectURL(new Blob([[headers,...rows].map(r=>r.map(escape).join(',')).join('\n')],{type:'text/csv'}));const a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),500)}
+export function fail(fn){try{fn();$('error').textContent=''}catch(e){$('error').textContent=e.message}}
+export async function sample(){const r=await fetch('./data/sample.json');if(!r.ok)throw Error('Unable to load demo data');return r.json()}
+export function importJSON(id,callback){$(id).addEventListener('change',async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>1000000)throw Error('File exceeds 1 MB');const result=JSON.parse(await file.text());callback(result);$('error').textContent=''}catch(err){$('error').textContent=err.message}})}
