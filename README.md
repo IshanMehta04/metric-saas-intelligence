@@ -2,6 +2,18 @@
 
 A working, dependency-free product portfolio prototype.
 
+![Metric — sample analysis preview](docs/sample-analysis.svg)
+
+*Illustrative visualization of the included synthetic dataset, not a live application screenshot.*
+
+**Validation:** 6/6 automated core checks passed. [See the test plan](docs/QA.md) for remaining validation.
+
+## Example product decision
+
+June's synthetic MRR reconciles from $3,645 opening to $4,620 closing: $850 new + $200 expansion − $75 churn. NRR is 103.4%, GRR is 97.9%, and logo churn is 10%. Examine the account-level churn drivers rather than interpreting overall revenue growth alone.
+
+**Decision to explore:** Separate acquisition and expansion from contraction and churn.
+
 ## Product problem
 Teams see recurring revenue change but struggle to separate acquisition, expansion and churn from reactivation.
 
